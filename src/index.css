@@ -13,7 +13,7 @@
   --primary-cta-text: #000000;
   --secondary-cta: #141414;
   --secondary-cta-text: #fefefe;
-  --background-accent: #10b981;
+  --background-accent: #8fd3ff;
 
   --background: #000000;
   --foreground: #fefefe;
@@ -36,9 +36,9 @@
   --border: #1e1e1e;
   --input: #333333;
   --ring: var(--primary-cta);
-  --tint-1: #085d41;
-  --tint-2: #06412d;
-  --tint-3: #03251a;
+  --tint-1: #486a80;
+  --tint-2: #324a59;
+  --tint-3: #1d2a33;
   --glow: var(--accent);
   --glass: var(--background);
   --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
