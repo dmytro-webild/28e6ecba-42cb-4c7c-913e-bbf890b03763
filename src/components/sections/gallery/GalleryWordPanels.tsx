@@ -24,29 +24,29 @@ const DEFAULT_ITEMS: Work[] = [
     title: "Halden",
     category: "E-Commerce / Brand",
     description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
-    imageSrc: "https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    imageAlt: "Halden brand identity design"
+    imageSrc: "https://img.b2bpic.net/free-photo/design-white-envelope-business-cards_23-2148500504.jpg",
+    imageAlt: "Design white envelope and business cards"
   },
   {
     title: "Fjord",
     category: "Identity & Editorial",
     description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
-    imageSrc: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    imageAlt: "Fjord route field guide"
+    imageSrc: "https://img.b2bpic.net/free-photo/tourist-man-sitting-trolltunga-enjoys-beautiful-view-norwegian-fjord_613910-20618.jpg",
+    imageAlt: "Tourist man sitting in the Trolltunga and enjoys the beautiful view of the Norwegian fjord."
   },
   {
     title: "Marlo",
     category: "Web Platform & Design",
     description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
-    imageSrc: "https://images.pexels.com/photos/8327756/pexels-photo-8327756.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    imageAlt: "Marlo coffee shop design"
+    imageSrc: "https://img.b2bpic.net/free-photo/cafe-bar-hotel-loft-style_1150-10724.jpg",
+    imageAlt: "cafe and bar in hotel loft style"
   },
   {
     title: "Vinter",
     category: "Architecture & Portfolio",
     description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
-    imageSrc: "https://images.pexels.com/photos/14055666/pexels-photo-14055666.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    imageAlt: "Vinter architects portfolio"
+    imageSrc: "https://img.b2bpic.net/free-photo/house-layout-floorplan-blueprint-sketch-concept_53876-167133.jpg",
+    imageAlt: "House Layout Floorplan Blueprint Sketch Concept"
   }
 ];
 
