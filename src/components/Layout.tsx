@@ -1,11 +1,15 @@
 import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+import FluidPanel from "@/components/kit/FluidPanel";
 
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
-      <header data-webild-section="Header">
+      <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <FluidPanel followPointer={true} speed={1.2} lift={0.25} className="h-full w-full" />
+      </div>
+      <header data-webild-section="Header" className="relative z-10">
         <NavbarMenuPill
           brand="Tier Coast"
           navItems={[
