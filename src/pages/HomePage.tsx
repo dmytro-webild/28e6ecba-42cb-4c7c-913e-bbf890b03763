@@ -114,35 +114,35 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="04 / Selected Work"
-          title="Featured web engineering projects."
+          title="Ideas out in the world."
           items={[
             {
-              title: "Aura",
-              category: "Fintech Web App",
-              description: "High-speed interactive dashboard with real-time analytics and 3D data visualization for modern finance.",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-working-office-travel-agency_23-2150433365.jpg",
-              imageAlt: "Medium shot woman working in the office of a travel agency"
+              title: "Halden",
+              category: "E-Commerce / Brand",
+              description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
+              imageSrc: "https://img.b2bpic.net/free-photo/minimalist-black-office-desk-with-notebook_23-2151968893.jpg",
+              imageAlt: "Minimalist black office desk with notebook"
             },
             {
-              title: "Nexus",
-              category: "SaaS Platform",
-              description: "Custom enterprise web platform built for seamless team workflow and interactive data management.",
-              imageSrc: "https://img.b2bpic.net/free-photo/monitor-showing-ai-virtual-assistant-producing-clips_482257-112677.jpg",
-              imageAlt: "Monitor showing AI virtual assistant producing clips"
+              title: "Fjord",
+              category: "Identity & Editorial",
+              description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
+              imageSrc: "https://img.b2bpic.net/free-photo/road-swiss-alps-mountains-summer-cloudy-weather_8353-6433.jpg",
+              imageAlt: "Road in Swiss Alps mountains in summer cloudy weather"
             },
             {
-              title: "Vortex",
-              category: "E-Commerce Platform",
-              description: "Immersive web storefront with 3D product previews and ultra-fast page transitions.",
-              imageSrc: "https://img.b2bpic.net/free-photo/group-friends-planning-trip-cafe_23-2148952346.jpg",
-              imageAlt: "Group of friends planning a trip in a cafe"
+              title: "Marlo",
+              category: "Web Platform & Design",
+              description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
+              imageSrc: "https://img.b2bpic.net/free-photo/cookies-treats-coffee-shop-counter-with-defocused-male-barista_23-2148824380.jpg",
+              imageAlt: "Cookies and treats on the coffee shop counter with defocused male barista"
             },
             {
-              title: "Apex",
-              category: "Corporate Web Portal",
-              description: "Scalable web solution featuring rich micro-animations and smooth multi-device performance.",
-              imageSrc: "https://img.b2bpic.net/free-photo/office-worker-setting-project-reminders_482257-119416.jpg",
-              imageAlt: "Office worker setting project reminders"
+              title: "Vinter",
+              category: "Architecture & Portfolio",
+              description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
+              imageSrc: "https://img.b2bpic.net/free-photo/architecture-plan-blueprint-layout-work-concept_53876-124264.jpg",
+              imageAlt: "Architecture Plan Blueprint Layout Work Concept"
             }
           ]}
         />
