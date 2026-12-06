@@ -6,7 +6,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
-import FluidPanel from "@/components/kit/FluidPanel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -368,15 +367,14 @@ const ScreenWellHero = ({
   return (
     <section
       ref={sectionRef}
-      className={cn("relative bg-background text-foreground", className)}
+      className={cn("relative bg-transparent text-foreground", className)}
       style={{ height: `${Math.max(1.5, length) * 100}svh` }}
       aria-label={ariaLabel}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden">
-        <FluidPanel followPointer={true} speed={1.2} lift={0.25} className="absolute inset-0 z-0 h-full w-full" />
         <div ref={canvasHostRef} className="absolute inset-0 z-10 pointer-events-none" />
-        <div className="pointer-events-none absolute inset-0 z-15 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_30%,transparent)_0%,transparent_50%,color-mix(in_srgb,var(--background)_60%,transparent)_100%)]" />
-        <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-20 bg-background opacity-0" />
+        <div className="pointer-events-none absolute inset-0 z-15 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_20%,transparent)_0%,transparent_50%,color-mix(in_srgb,var(--background)_40%,transparent)_100%)]" />
+        <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-20 bg-background/50 opacity-0" />
 
         <div className="absolute inset-0 z-30 flex flex-col justify-between py-[var(--section-space)] pointer-events-none">
           {/* Top Tag Bar */}

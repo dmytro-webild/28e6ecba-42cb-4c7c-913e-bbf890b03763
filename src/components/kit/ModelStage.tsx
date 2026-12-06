@@ -725,7 +725,6 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
 function Studio({ rim, light }: { rim?: string; light?: boolean }) {
   return (
     <Environment key={`${rim}${light ? "-light" : ""}`} resolution={512} frames={1}>
-      <color attach="background" args={light ? [0.4, 0.4, 0.42] : rim ? [0.05, 0.05, 0.055] : [0.16, 0.16, 0.17]} />
       <Lightformer form="rect" intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
       <Lightformer form="rect" intensity={2.6} position={[-6, 0.5, 1]} rotation-y={Math.PI / 2} scale={[1.5, 9, 1]} />
       <Lightformer form="rect" intensity={2.6} position={[6, 0.5, 1]} rotation-y={-Math.PI / 2} scale={[1.5, 9, 1]} />

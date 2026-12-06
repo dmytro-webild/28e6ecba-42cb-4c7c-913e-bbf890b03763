@@ -297,7 +297,7 @@
   }
 
   .kit-glass {
-    background: color-mix(in srgb, var(--glass) 58%, transparent);
+    background: color-mix(in srgb, var(--glass) 25%, transparent);
     color: var(--foreground);
     border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
     border-radius: var(--radius-card);
@@ -306,7 +306,7 @@
   }
 
   .kit-card {
-    background: color-mix(in srgb, var(--card) 72%, transparent);
+    background: color-mix(in srgb, var(--card) 35%, transparent);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
     backdrop-filter: blur(14px);
@@ -405,12 +405,12 @@
   --border: #1e1e1e;
   --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
   --ring: var(--deep-foreground);
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
 }
 
 [data-section][data-tone="deep"] > * {
-  background-color: var(--background);
+  background-color: transparent;
 }
 
 @media (min-width: 55rem) {

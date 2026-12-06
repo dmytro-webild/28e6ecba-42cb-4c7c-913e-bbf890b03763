@@ -197,16 +197,6 @@ const toColor = (css: string, fallback: string) => {
   return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
 };
 
-const backgroundOf = (element: HTMLElement) => {
-  let node: HTMLElement | null = element;
-  while (node && node !== document.documentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
-    node = node.parentElement;
-  }
-  return "#000000";
-};
-
 export default function LiquidGlassCarousel({
   label = "04 / Selected Work",
   title = "Featured web engineering projects.",
@@ -265,13 +255,13 @@ export default function LiquidGlassCarousel({
       let panelH = 0;
       let renderer: THREE.WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, canvas: mount });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, canvas: mount });
       } catch {
         return undefined;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
+      renderer.setClearColor(0x000000, 0);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -462,7 +452,7 @@ export default function LiquidGlassCarousel({
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
+        renderer.setClearColor(0x000000, 0);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -789,7 +779,7 @@ export default function LiquidGlassCarousel({
           )}
         </div>
 
-        <div className="relative h-[65svh] min-h-[440px] max-h-[720px] w-full overflow-hidden border border-border/40 bg-card/60 rounded-[var(--radius-card)]">
+        <div className="relative h-[65svh] min-h-[440px] max-h-[720px] w-full overflow-hidden border border-border/40 bg-card/25 backdrop-blur-md rounded-[var(--radius-card)]">
           <canvas
             ref={canvasRef}
             aria-hidden="true"
