@@ -6,6 +6,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
+import FluidPanel from "@/components/kit/FluidPanel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -110,7 +111,7 @@ const ScreenWellHero = ({
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
       return;
     }
@@ -121,21 +122,13 @@ const ScreenWellHero = ({
     const budget = frameBudget();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(tone, 1);
+    renderer.setClearColor(tone, 0);
     host.appendChild(renderer.domElement);
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(tone, 3, 26);
+    scene.fog = new THREE.Fog(tone, 6, 30);
     const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 80);
-
-    const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(RADIUS + 0.05, RADIUS + 0.05, topY - floorY + 4, 48, 1, true),
-      new THREE.MeshBasicMaterial({ color: tone, side: THREE.BackSide, depthTest: false })
-    );
-    shaft.position.y = (topY + floorY) / 2;
-    shaft.renderOrder = 0;
-    scene.add(shaft);
 
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin("anonymous");
@@ -367,8 +360,6 @@ const ScreenWellHero = ({
       });
       geometry.dispose();
       roundedMask.dispose();
-      shaft.geometry.dispose();
-      shaft.material.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
@@ -382,11 +373,12 @@ const ScreenWellHero = ({
       aria-label={ariaLabel}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden">
-        <div ref={canvasHostRef} className="absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_55%,transparent)_0%,transparent_40%,color-mix(in_srgb,var(--background)_75%,transparent)_100%)]" />
-        <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-background opacity-0" />
+        <FluidPanel followPointer={true} speed={1.2} lift={0.25} className="absolute inset-0 z-0 h-full w-full" />
+        <div ref={canvasHostRef} className="absolute inset-0 z-10 pointer-events-none" />
+        <div className="pointer-events-none absolute inset-0 z-15 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_30%,transparent)_0%,transparent_50%,color-mix(in_srgb,var(--background)_60%,transparent)_100%)]" />
+        <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-20 bg-background opacity-0" />
 
-        <div className="absolute inset-0 z-10 flex flex-col justify-between py-[var(--section-space)] pointer-events-none">
+        <div className="absolute inset-0 z-30 flex flex-col justify-between py-[var(--section-space)] pointer-events-none">
           {/* Top Tag Bar */}
           {tag && (
             <div className="w-[var(--container)] mx-auto pt-[clamp(1rem,2svh,2rem)] flex justify-center">
