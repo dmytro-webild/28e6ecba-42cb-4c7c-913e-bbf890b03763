@@ -6,13 +6,14 @@ import TestimonialPortraitQuote from "@/components/sections/testimonial/Testimon
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
+import LiquidGlassSculpture from "@/components/models/LiquidGlassSculpture";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 
 export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="arcs"
+        model={<LiquidGlassSculpture />}
         fixed={{
           sm: {
             y: 0.8,
