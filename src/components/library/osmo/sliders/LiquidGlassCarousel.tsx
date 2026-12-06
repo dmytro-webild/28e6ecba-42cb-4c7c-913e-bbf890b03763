@@ -34,32 +34,32 @@ const defaultItems: LiquidGlassItem[] = [
     subtitle: "E-Commerce / Brand",
     category: "E-Commerce / Brand",
     description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
-    image: "https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "Halden brand identity design"
+    image: "https://img.b2bpic.net/free-photo/still-life-graphic-design-studio_23-2151320696.jpg",
+    alt: "Still life of graphic design studio"
   },
   {
     title: "Fjord",
     subtitle: "Identity & Editorial",
     category: "Identity & Editorial",
     description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
-    image: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "Fjord route field guide"
+    image: "https://img.b2bpic.net/free-photo/flam-norway-june-06-2023-mountain_58702-11016.jpg",
+    alt: "Flam Norway June 06 2023 Mountain"
   },
   {
     title: "Marlo",
     subtitle: "Web Platform & Design",
     category: "Web Platform & Design",
     description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
-    image: "https://images.pexels.com/photos/8327756/pexels-photo-8327756.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "Marlo coffee shop design"
+    image: "https://img.b2bpic.net/free-photo/empty-wood-chair_1339-6717.jpg",
+    alt: "empty wood chair"
   },
   {
     title: "Vinter",
     subtitle: "Architecture & Portfolio",
     category: "Architecture & Portfolio",
     description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
-    image: "https://images.pexels.com/photos/14055666/pexels-photo-14055666.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "Vinter architects portfolio"
+    image: "https://img.b2bpic.net/free-photo/monochromatic-urban-minimal-landscape_23-2151011579.jpg",
+    alt: "Monochromatic urban minimal landscape"
   }
 ];
 
