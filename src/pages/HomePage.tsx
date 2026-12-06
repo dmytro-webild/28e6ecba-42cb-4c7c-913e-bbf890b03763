@@ -120,29 +120,29 @@ export default function HomePage() {
               title: "Halden",
               category: "E-Commerce / Brand",
               description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
-              imageSrc: "https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              imageAlt: "Halden brand identity design"
+              imageSrc: "https://img.b2bpic.net/free-photo/minimalist-black-office-desk-with-notebook_23-2151968893.jpg",
+              imageAlt: "Minimalist black office desk with notebook"
             },
             {
               title: "Fjord",
               category: "Identity & Editorial",
               description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
-              imageSrc: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              imageAlt: "Fjord route field guide"
+              imageSrc: "https://img.b2bpic.net/free-photo/road-swiss-alps-mountains-summer-cloudy-weather_8353-6433.jpg",
+              imageAlt: "Road in Swiss Alps mountains in summer cloudy weather"
             },
             {
               title: "Marlo",
               category: "Web Platform & Design",
               description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
-              imageSrc: "https://images.pexels.com/photos/8327756/pexels-photo-8327756.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              imageAlt: "Marlo coffee shop design"
+              imageSrc: "https://img.b2bpic.net/free-photo/cookies-treats-coffee-shop-counter-with-defocused-male-barista_23-2148824380.jpg",
+              imageAlt: "Cookies and treats on the coffee shop counter with defocused male barista"
             },
             {
               title: "Vinter",
               category: "Architecture & Portfolio",
               description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
-              imageSrc: "https://images.pexels.com/photos/14055666/pexels-photo-14055666.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              imageAlt: "Vinter architects portfolio"
+              imageSrc: "https://img.b2bpic.net/free-photo/architecture-plan-blueprint-layout-work-concept_53876-124264.jpg",
+              imageAlt: "Architecture Plan Blueprint Layout Work Concept"
             }
           ]}
         />
