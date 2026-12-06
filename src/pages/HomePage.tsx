@@ -114,35 +114,35 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="04 / Selected Work"
-          title="Featured web engineering projects."
+          title="Ideas out in the world."
           items={[
             {
-              title: "Aura",
-              category: "Fintech Web App",
-              description: "High-speed interactive dashboard with real-time analytics and 3D data visualization for modern finance.",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-working-office-travel-agency_23-2150433365.jpg",
-              imageAlt: "Medium shot woman working in the office of a travel agency"
+              title: "Halden",
+              category: "E-Commerce / Brand",
+              description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
+              imageSrc: "https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              imageAlt: "Halden brand identity design"
             },
             {
-              title: "Nexus",
-              category: "SaaS Platform",
-              description: "Custom enterprise web platform built for seamless team workflow and interactive data management.",
-              imageSrc: "https://img.b2bpic.net/free-photo/monitor-showing-ai-virtual-assistant-producing-clips_482257-112677.jpg",
-              imageAlt: "Monitor showing AI virtual assistant producing clips"
+              title: "Fjord",
+              category: "Identity & Editorial",
+              description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
+              imageSrc: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              imageAlt: "Fjord route field guide"
             },
             {
-              title: "Vortex",
-              category: "E-Commerce Platform",
-              description: "Immersive web storefront with 3D product previews and ultra-fast page transitions.",
-              imageSrc: "https://img.b2bpic.net/free-photo/group-friends-planning-trip-cafe_23-2148952346.jpg",
-              imageAlt: "Group of friends planning a trip in a cafe"
+              title: "Marlo",
+              category: "Web Platform & Design",
+              description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
+              imageSrc: "https://images.pexels.com/photos/8327756/pexels-photo-8327756.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              imageAlt: "Marlo coffee shop design"
             },
             {
-              title: "Apex",
-              category: "Corporate Web Portal",
-              description: "Scalable web solution featuring rich micro-animations and smooth multi-device performance.",
-              imageSrc: "https://img.b2bpic.net/free-photo/office-worker-setting-project-reminders_482257-119416.jpg",
-              imageAlt: "Office worker setting project reminders"
+              title: "Vinter",
+              category: "Architecture & Portfolio",
+              description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
+              imageSrc: "https://images.pexels.com/photos/14055666/pexels-photo-14055666.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              imageAlt: "Vinter architects portfolio"
             }
           ]}
         />
