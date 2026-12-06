@@ -38,16 +38,16 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="Premier Agency"
-          title="Websites built to scale business coast to coast"
-          description="Custom 3D motion and fast code to build web experiences that convert visitors into customers."
+          tag="00 / Intro"
+          title="Brands people remember."
+          description="We craft interactive web experiences with 3D motion, smooth interactions, and performant code that elevate modern brands."
           primaryButton={{
             text: "Start your project",
             href: "#contact"
           }}
           secondaryButton={{
-            text: "View our work",
-            href: "#services"
+            text: "Explore work",
+            href: "#gallery"
           }}
           scrollLabel="Scroll to discover"
           introDelay={1.7}
