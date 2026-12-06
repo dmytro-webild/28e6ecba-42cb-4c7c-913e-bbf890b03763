@@ -5,33 +5,11 @@ import GalleryWordPanels from "@/components/sections/gallery/GalleryWordPanels";
 import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
-import ModelStage from "@/components/kit/ModelStage";
-import LiquidGlassSculpture from "@/components/models/LiquidGlassSculpture";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 
 export default function HomePage() {
   return (
     <>
-      <ModelStage
-        model={<LiquidGlassSculpture />}
-        fixed={{
-          sm: {
-            y: 0.8,
-            scale: 0.7
-          },
-          scroll: {
-            rotate: 540,
-            tilt: 14,
-            scale: 0.08,
-            x: 0.05
-          }
-        }}
-        dpr={{
-          lg: 1.5,
-          sm: 1.25
-        }}
-      />
-
       <LoaderWordmarkHandoff
         brand="Tier Coast Web Design"
       />
