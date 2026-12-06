@@ -347,29 +347,52 @@ export default function LiquidGlassCarousel({
       let lastCenter = -1;
 
       items.forEach((item, i) => {
-        loader.load(item.image, (tex) => {
-          if (disposed) {
-            tex.dispose();
-            return;
+        loader.load(
+          item.image,
+          (tex) => {
+            if (disposed) {
+              tex.dispose();
+              return;
+            }
+            const img = tex.image as HTMLImageElement;
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            sources[i].aspect = img.naturalWidth / img.naturalHeight;
+            measurePanel();
+            tex.image = fitToPanel(img) as HTMLImageElement;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.generateMipmaps = true;
+            tex.anisotropy = maxAnisotropy;
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.needsUpdate = true;
+            sources[i].tex = tex;
+            recomputeTotal();
+            if (!userInteracted) {
+              scroll = centerForIndex(0);
+              target = scroll;
+            }
+          },
+          undefined,
+          () => {
+            if (disposed) return;
+            const canvas = document.createElement("canvas");
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.fillStyle = "#141414";
+              ctx.fillRect(0, 0, 800, 600);
+              ctx.fillStyle = "#10b981";
+              ctx.font = "bold 28px sans-serif";
+              ctx.fillText(item.title || "Gallery Item", 40, 80);
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            sources[i].tex = tex;
+            sources[i].aspect = 800 / 600;
+            recomputeTotal();
           }
-          const img = tex.image as HTMLImageElement;
-          if (!img.naturalWidth || !img.naturalHeight) return;
-          sources[i].aspect = img.naturalWidth / img.naturalHeight;
-          measurePanel();
-          tex.image = fitToPanel(img) as HTMLImageElement;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.generateMipmaps = true;
-          tex.anisotropy = maxAnisotropy;
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.needsUpdate = true;
-          sources[i].tex = tex;
-          recomputeTotal();
-          if (!userInteracted) {
-            scroll = centerForIndex(0);
-            target = scroll;
-          }
-        });
+        );
       });
 
       const panelGeometry = new THREE.PlaneGeometry(1, 1);
@@ -750,138 +773,140 @@ export default function LiquidGlassCarousel({
     <section
       ref={wrapperRef}
       aria-label={ariaLabel ?? "Gallery"}
-      className={cn("relative overflow-x-clip text-foreground bg-background py-[var(--section-space)]", className)}
+      className={cn("relative overflow-x-clip text-foreground py-[var(--section-space)]", className)}
     >
-      <div className="w-[var(--container)] mx-auto px-0 mb-6 lg:mb-8 flex flex-col gap-3">
-        {label && (
-          <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent tracking-[0.02em]">
-            <p>{label}</p>
+      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+        <div className="mb-6 lg:mb-8 flex flex-col gap-3">
+          {label && (
+            <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent tracking-[var(--label-tracking)]">
+              <p>{label}</p>
+            </div>
+          )}
+          {title && (
+            <h2 className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] text-foreground font-heading">
+              {title}
+            </h2>
+          )}
+        </div>
+
+        <div className="relative h-[65svh] min-h-[440px] max-h-[720px] w-full overflow-hidden border border-border/40 bg-card/60 rounded-[var(--radius-card)]">
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0 block size-full select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
+              !canvasOn && "invisible"
+            )}
+          />
+
+          <div
+            className={cn(
+              "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-6 overflow-x-auto px-8 py-12",
+              canvasOn && "sr-only"
+            )}
+          >
+            {items.map((item, i) => {
+              const body = (
+                <div className="kit-card p-6 border border-border/40 w-[300px]">
+                  <img
+                    src={item.image}
+                    alt={item.alt ?? item.title}
+                    crossOrigin="anonymous"
+                    draggable={false}
+                    className="block h-[240px] w-full object-cover rounded-[var(--radius-image)]"
+                  />
+                  <div className="mt-4 flex flex-col gap-1">
+                    <span className="font-mono text-[length:var(--text-label)] text-accent uppercase">
+                      {item.category || item.subtitle}
+                    </span>
+                    <h3 className="font-heading text-[length:var(--text-h3)] text-foreground">{item.title}</h3>
+                    {item.description && (
+                      <p className="text-[length:var(--text-body)] text-muted-foreground mt-1">{item.description}</p>
+                    )}
+                  </div>
+                </div>
+              );
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  ref={(node) => {
+                    itemRefs.current[i] = node;
+                  }}
+                  className="flex-none snap-center"
+                >
+                  {body}
+                </a>
+              ) : (
+                <div
+                  key={i}
+                  ref={(node) => {
+                    itemRefs.current[i] = node;
+                  }}
+                  className="flex-none snap-center"
+                >
+                  {body}
+                </div>
+              );
+            })}
           </div>
-        )}
-        {title && (
-          <h2 className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] text-foreground font-heading">
-            {title}
-          </h2>
-        )}
-      </div>
 
-      <div className="relative h-[65svh] min-h-[440px] max-h-[720px] w-full overflow-hidden border-y border-border/40 bg-black/60">
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 block size-full select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
-            !canvasOn && "invisible"
-          )}
-        />
-
-        <div
-          className={cn(
-            "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-6 overflow-x-auto px-8 py-12",
-            canvasOn && "sr-only"
-          )}
-        >
-          {items.map((item, i) => {
-            const body = (
-              <div className="kit-card p-6 border border-border/40 w-[300px]">
-                <img
-                  src={item.image}
-                  alt={item.alt ?? item.title}
-                  crossOrigin="anonymous"
-                  draggable={false}
-                  className="block h-[240px] w-full object-cover rounded-none"
-                />
-                <div className="mt-4 flex flex-col gap-1">
-                  <span className="font-mono text-[length:var(--text-label)] text-accent uppercase">
-                    {item.category || item.subtitle}
-                  </span>
-                  <h3 className="font-heading text-[length:var(--text-h3)] text-foreground">{item.title}</h3>
-                  {item.description && (
-                    <p className="text-[length:var(--text-body)] text-muted-foreground mt-1">{item.description}</p>
+          {canvasOn && current && (
+            <>
+              <div
+                ref={captionRef}
+                aria-live="polite"
+                className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-[36rem]"
+              >
+                <div className="inline-flex flex-col items-center gap-1.5 p-4 rounded-[var(--radius-card)] bg-background/80 backdrop-blur-md border border-border/60 shadow-xl">
+                  <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] text-accent uppercase tracking-wider">
+                    <span>{String(active + 1).padStart(2, "0")}</span>
+                    <span>/</span>
+                    <span>{current.category || current.subtitle || "Project"}</span>
+                  </div>
+                  <h3 className="font-heading text-[length:var(--text-h3)] text-foreground tracking-[-0.03em]">
+                    {current.title}
+                  </h3>
+                  {current.description && (
+                    <p className="text-[length:var(--text-body)] text-muted-foreground mt-1 max-w-[30rem] leading-snug">
+                      {current.description}
+                    </p>
                   )}
                 </div>
               </div>
-            );
-            return item.href ? (
-              <a
-                key={i}
-                href={item.href}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                className="flex-none snap-center"
-              >
-                {body}
-              </a>
-            ) : (
-              <div
-                key={i}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                className="flex-none snap-center"
-              >
-                {body}
+
+              <div className="absolute bottom-[6%] left-1/2 flex -translate-x-1/2 items-center gap-[1.25rem] z-20">
+                <button
+                  type="button"
+                  aria-label="Previous slide"
+                  onClick={() => goRef.current(-1)}
+                  className="group/ctrl cursor-pointer rounded-full p-0 transition-transform active:scale-95"
+                >
+                  <div className="flex size-[3rem] items-center justify-center rounded-full bg-card text-foreground border border-border/80 shadow-md transition-all duration-300 ease-[ease] group-hover/ctrl:border-accent group-hover/ctrl:-translate-y-[2px] group-hover/ctrl:text-accent">
+                    <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[45%] -scale-x-100">
+                      <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                </button>
+                <span className="min-w-[4.5rem] text-center font-mono text-[length:var(--text-label)] tracking-wider text-muted-foreground tabular-nums">
+                  {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next slide"
+                  onClick={() => goRef.current(1)}
+                  className="group/ctrl cursor-pointer rounded-full p-0 transition-transform active:scale-95"
+                >
+                  <div className="flex size-[3rem] items-center justify-center rounded-full bg-card text-foreground border border-border/80 shadow-md transition-all duration-300 ease-[ease] group-hover/ctrl:border-accent group-hover/ctrl:-translate-y-[2px] group-hover/ctrl:text-accent">
+                    <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[45%]">
+                      <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                </button>
               </div>
-            );
-          })}
+            </>
+          )}
         </div>
-
-        {canvasOn && current && (
-          <>
-            <div
-              ref={captionRef}
-              aria-live="polite"
-              className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-[36rem]"
-            >
-              <div className="inline-flex flex-col items-center gap-1.5 p-4 rounded-none bg-background/80 backdrop-blur-md border border-border/60 shadow-xl">
-                <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] text-accent uppercase tracking-wider">
-                  <span>{String(active + 1).padStart(2, "0")}</span>
-                  <span>/</span>
-                  <span>{current.category || current.subtitle || "Project"}</span>
-                </div>
-                <h3 className="font-heading text-[length:var(--text-h3)] text-foreground tracking-[-0.03em]">
-                  {current.title}
-                </h3>
-                {current.description && (
-                  <p className="text-[length:var(--text-body)] text-muted-foreground mt-1 max-w-[30rem] leading-snug">
-                    {current.description}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="absolute bottom-[6%] left-1/2 flex -translate-x-1/2 items-center gap-[1.25rem] z-20">
-              <button
-                type="button"
-                aria-label="Previous slide"
-                onClick={() => goRef.current(-1)}
-                className="group/ctrl cursor-pointer rounded-full p-0 transition-transform active:scale-95"
-              >
-                <div className="flex size-[3rem] items-center justify-center rounded-full bg-card text-foreground border border-border/80 shadow-md transition-all duration-300 ease-[ease] group-hover/ctrl:border-accent group-hover/ctrl:-translate-y-[2px] group-hover/ctrl:text-accent">
-                  <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[45%] -scale-x-100">
-                    <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-              </button>
-              <span className="min-w-[4.5rem] text-center font-mono text-[length:var(--text-label)] tracking-wider text-muted-foreground tabular-nums">
-                {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
-              </span>
-              <button
-                type="button"
-                aria-label="Next slide"
-                onClick={() => goRef.current(1)}
-                className="group/ctrl cursor-pointer rounded-full p-0 transition-transform active:scale-95"
-              >
-                <div className="flex size-[3rem] items-center justify-center rounded-full bg-card text-foreground border border-border/80 shadow-md transition-all duration-300 ease-[ease] group-hover/ctrl:border-accent group-hover/ctrl:-translate-y-[2px] group-hover/ctrl:text-accent">
-                  <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[45%]">
-                    <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-              </button>
-            </div>
-          </>
-        )}
       </div>
     </section>
   );
