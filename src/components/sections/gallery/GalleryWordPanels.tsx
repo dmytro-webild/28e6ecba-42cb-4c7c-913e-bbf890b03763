@@ -24,29 +24,29 @@ const DEFAULT_ITEMS: Work[] = [
     title: "Halden",
     category: "E-Commerce / Brand",
     description: "Brand identity, digital platform, and e-commerce experience for quiet goods.",
-    imageSrc: "https://img.b2bpic.net/free-photo/design-white-envelope-business-cards_23-2148500504.jpg",
-    imageAlt: "Design white envelope and business cards"
+    imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-computer-desk_23-2151004340.jpg",
+    imageAlt: "3d rendering of computer desk"
   },
   {
     title: "Fjord",
     category: "Identity & Editorial",
     description: "Digital journal, editorial platform, and field guides for cold water expeditions.",
-    imageSrc: "https://img.b2bpic.net/free-photo/tourist-man-sitting-trolltunga-enjoys-beautiful-view-norwegian-fjord_613910-20618.jpg",
-    imageAlt: "Tourist man sitting in the Trolltunga and enjoys the beautiful view of the Norwegian fjord."
+    imageSrc: "https://img.b2bpic.net/free-photo/male-engineer-designs-3d-prototypes-modern-industrial-interface_482257-124582.jpg",
+    imageAlt: "Male engineer designs 3D prototypes in a modern industrial interface"
   },
   {
     title: "Marlo",
     category: "Web Platform & Design",
     description: "Brand identity, web experience, and digital ordering platform for specialty cafes.",
-    imageSrc: "https://img.b2bpic.net/free-photo/cafe-bar-hotel-loft-style_1150-10724.jpg",
-    imageAlt: "cafe and bar in hotel loft style"
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-prism-light-concept_23-2148599230.jpg",
+    imageAlt: "Beautiful prism light concept"
   },
   {
     title: "Vinter",
     category: "Architecture & Portfolio",
     description: "Minimalist online portfolio and project archive showcasing sustainable alpine architecture.",
-    imageSrc: "https://img.b2bpic.net/free-photo/house-layout-floorplan-blueprint-sketch-concept_53876-167133.jpg",
-    imageAlt: "House Layout Floorplan Blueprint Sketch Concept"
+    imageSrc: "https://img.b2bpic.net/free-photo/female-editor-designer-retouches-photos-dual-monitors-desktop_482257-126858.jpg",
+    imageAlt: "Female editor designer retouches photos on dual monitors desktop"
   }
 ];
 
