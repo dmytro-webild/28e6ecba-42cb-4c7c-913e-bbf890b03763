@@ -10,15 +10,15 @@ export default function TeamSection() {
       name: "Will Robinson",
       role: "Web Developer",
       bio: "Focuses on clean front-end architecture, high-performance 3D visuals, and seamless online booking integrations.",
-      imageSrc: "photo://professional male web developer portrait smiling",
-      imageAlt: "Will Robinson Web Developer portrait"
+      imageSrc: "https://img.b2bpic.net/free-photo/businessman-having-videocall-work_23-2148940777.jpg",
+      imageAlt: "Businessman having a videocall for work"
     },
     {
       name: "Makena Prince",
       role: "Web Developer",
       bio: "Specializes in sales funnel optimization, Google search positioning, and responsive user experience design.",
-      imageSrc: "photo://professional female web developer portrait smiling",
-      imageAlt: "Makena Prince Web Developer portrait"
+      imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-with-busy-schedule-working-laptop-late-night-finish-deadline-concentrated-entrepreneur-home-kitchen-using-notebook-late-hours-evening_482257-12378.jpg",
+      imageAlt: "Businesswoman with busy schedule working on laptop late at night to finish deadline. Concentrated entrepreneur in home k"
     }
   ];
 
